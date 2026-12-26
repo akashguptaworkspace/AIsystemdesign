@@ -9,6 +9,7 @@ dependencies = [
     "ddgs>=9",  # Section 9: DuckDuckGo web search (WEB_SEARCH=duckduckgo, no key)
     "fastapi[standard]>=0.115",
     "langchain-chroma>=1.2.0",
+    "langchain-google-genai>=4.6.1",
     "langchain-openai>=1.8.8",
     "langchain-qdrant>=1.2.0",
     "langchain-text-splitters>=1.2.0",

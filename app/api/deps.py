@@ -57,7 +57,7 @@ def require_api_key(
     gives every user their own key.
     """
     expected = services.settings.api_key
-    if expected is None:
+    if expected is None or not expected.get_secret_value():
         return  # no key configured: open, fine on your own machine
     # compare_digest takes the same time whatever the input: no timing hints to attackers
     if key is None or not secrets.compare_digest(key, expected.get_secret_value()):

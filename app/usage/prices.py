@@ -37,6 +37,11 @@ PRICES: dict[str, Price] = {
     "gpt-4.1": Price(2.00, 0.50, 8.00),
     "text-embedding-3-small": Price(0.02, 0.02, 0.0),
     "text-embedding-3-large": Price(0.13, 0.13, 0.0),
+    "gemini-3.5-flash-lite": Price(0.10, 0.025, 0.40),
+    "gemini-2.5-flash": Price(0.15, 0.0375, 0.60),
+    "gemini-2.5-pro": Price(1.25, 0.3125, 10.00),
+    "gemini-2.0-flash": Price(0.10, 0.025, 0.40),
+    "gemini-embedding-001": Price(0.15, 0.15, 0.0),
 }
 
 

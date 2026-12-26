@@ -91,7 +91,9 @@ from app.usage.ledger import Totals, today
 from app.workers import Ingestor, InlineQueue, MemoryJobStore
 
 log = logging.getLogger("documind.api")
-MISSING_KEY = "OPENAI_API_KEY is not set: copy .env.example to .env and add your key."
+MISSING_KEY = (
+    "OPENAI_API_KEY is not set (or set GOOGLE_API_KEY): copy .env.example to .env and add your key."
+)
 
 
 # ---------------------------------------------------------------
@@ -548,7 +550,7 @@ def build_services(settings: Settings, llm: BaseChatModel | None = None,
                    users: UserStore | None = None,
                    observer: Observability | None = None) -> Services:
     """Create the providers (unless given: tests pass fakes), then the services."""
-    if llm is None and settings.openai_api_key is None:
+    if llm is None and not settings.has_llm_key:
         # Fail at startup with a clear message, not at the first question with a traceback
         raise RuntimeError(MISSING_KEY)
     llm = llm or get_llm(settings)

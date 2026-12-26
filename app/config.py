@@ -51,9 +51,10 @@ class Settings(BaseSettings):
 
     app_name: str = "DocuMind"
 
-    # ---- OpenAI ----
+    # ---- LLM & Embeddings (OpenAI or Google Gemini) ----
     # SecretStr hides the key when printed or logged: it shows '**********'.
     openai_api_key: SecretStr | None = None
+    google_api_key: SecretStr | None = None
     llm_model: str = "gpt-4o-mini"
     temperature: float = 0.0
     embedding_model: str = "text-embedding-3-small"
@@ -332,6 +333,25 @@ class Settings(BaseSettings):
         if self.jwt_minutes < 1:
             raise ValueError("JWT_MINUTES must be 1 or more")
         return self
+
+    @property
+    def has_openai_key(self) -> bool:
+        return bool(self.openai_api_key and self.openai_api_key.get_secret_value().strip())
+
+    @property
+    def has_google_key(self) -> bool:
+        return bool(self.google_api_key and self.google_api_key.get_secret_value().strip())
+
+    @property
+    def has_llm_key(self) -> bool:
+        return self.has_openai_key or self.has_google_key
+
+    def use_google(self, model: str | None = None) -> bool:
+        """Use Google Gemini when a Gemini model is requested or only GOOGLE_API_KEY is set."""
+        target = model or self.llm_model
+        if target.startswith("gemini"):
+            return True
+        return self.has_google_key and not self.has_openai_key
 
 
 @lru_cache
